@@ -18,12 +18,12 @@ public final class ChartRenderer {
     public static void render(List<RegionCount> values, Path output) throws IOException {
         if (values.isEmpty()) throw new IOException("Нет данных для построения графика");
         Files.createDirectories(output.toAbsolutePath().getParent());
-        int width = Math.max(1200, values.size() * 85);
-        int height = 800;
+        int width = Math.max(2100, values.size() * 140);
+        int height = 1200;
         int left = 95;
         int right = 35;
         int top = 80;
-        int bottom = 230;
+        int bottom = 420;
         int plotWidth = width - left - right;
         int plotHeight = height - top - bottom;
         int max = 1;
@@ -67,10 +67,14 @@ public final class ChartRenderer {
             g.setFont(new Font("Arial", Font.BOLD, 14));
             String number = String.valueOf(value.getCount());
             g.drawString(number, x + Math.max(0, (barWidth - g.getFontMetrics().stringWidth(number)) / 2), y - 8);
-            g.setFont(new Font("Arial", Font.PLAIN, 13));
-            g.rotate(-Math.PI / 4, x + barWidth / 2.0, top + plotHeight + 20);
-            g.drawString(value.getRegion(), x + barWidth / 2, top + plotHeight + 20);
-            g.rotate(Math.PI / 4, x + barWidth / 2.0, top + plotHeight + 20);
+            g.setFont(new Font("Arial", Font.BOLD, 16));
+            double centerX = x + barWidth / 2.0;
+            int labelY = top + plotHeight + 160;
+            int labelWidth = g.getFontMetrics().stringWidth(value.getRegion());
+            double angle = -Math.PI / 4;
+            g.rotate(angle, centerX, labelY);
+            g.drawString(value.getRegion(), (int) centerX - labelWidth / 2, labelY);
+            g.rotate(-angle, centerX, labelY);
         }
         g.dispose();
         ImageIO.write(image, "png", output.toFile());
