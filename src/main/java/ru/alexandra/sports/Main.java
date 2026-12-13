@@ -13,7 +13,7 @@ public final class Main {
     public static void main(String[] args) throws Exception {
         Path csv = Paths.get(args.length > 0 ? args[0] : "data/sport_objects.csv");
         String database = args.length > 1 ? args[1] : "data/sport_objects.db";
-        Path chart = Paths.get(args.length > 2 ? args[2] : "reports/sport_objects_by_region.png");
+        Path chart = Paths.get(args.length > 2 ? args[2] : "visualization reports/sport_objects_by_region.png");
         if (!Files.exists(csv)) throw new IllegalArgumentException("CSV-файл не найден: " + csv.toAbsolutePath());
 
         List<SportObject> objects = CsvSportObjectReader.read(csv);
